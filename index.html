@@ -6,6 +6,7 @@
 // #볼트/경로 → obsidian://open?vault=..&file=..   |   #?<쿼리> → obsidian://open?<쿼리> (시험용 그대로 전달)
 var raw=location.hash.slice(1),u;
 if(raw.charAt(0)=='?'){u='obsidian://open'+raw;}
+else if(raw.charAt(0)=='!'){var h2=decodeURIComponent(raw.slice(1)),j=h2.indexOf('/');u='obsidian://search?vault='+encodeURIComponent(h2.slice(0,j))+'&query='+encodeURIComponent(h2.slice(j+1));} // #!볼트/검색어 → 검색 화면
 else{var h=decodeURIComponent(raw),i=h.indexOf('/');
  // 볼트 이름 + 파일 경로에 .md 까지 붙여 넘긴다 — 휴대폰 Obsidian은 .md 없는 file= 을 못 찾음(2026-12-06 시험: Ⓓ·Ⓔ·최종 실패, Ⓕ(.md) 성공)
  if(i>0){var f=h.slice(i+1);if(!/\.md$/i.test(f))f+='.md';u='obsidian://open?vault='+encodeURIComponent(h.slice(0,i))+'&file='+encodeURIComponent(f);}}
