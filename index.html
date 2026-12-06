@@ -7,7 +7,8 @@
 var raw=location.hash.slice(1),u;
 if(raw.charAt(0)=='?'){u='obsidian://open'+raw;}
 else{var h=decodeURIComponent(raw),i=h.indexOf('/');
- if(i>0)u='obsidian://open?vault='+encodeURIComponent(h.slice(0,i))+'&file='+encodeURIComponent(h.slice(i+1));}
+ // 볼트 이름은 빼고 파일만 넘긴다 — 휴대폰 볼트 이름이 맥과 달라 vault= 를 주면 못 찾음(2026-12-06 시험 Ⓓ실패·Ⓔ성공)
+ if(i>0)u='obsidian://open?file='+encodeURIComponent(h.slice(i+1));}
 if(u){document.getElementById('d').textContent=u;location.href=u;
  var a=document.createElement('a');a.href=u;a.textContent='Obsidian에서 열기';var m=document.getElementById('m');m.textContent='';m.appendChild(a);}
 </script>
