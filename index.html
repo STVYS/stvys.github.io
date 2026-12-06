@@ -1,9 +1,13 @@
 <!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Obsidian 열기</title>
 <p id="m">Obsidian으로 여는 중…</p>
+<p id="d" style="font:12px monospace;color:#888;word-break:break-all"></p>
 <script>
-// #볼트이름/파일경로 → obsidian://open (# 뒤는 서버로 전송되지 않음)
-var h=decodeURIComponent(location.hash.slice(1)),i=h.indexOf('/');
-if(i>0){var u='obsidian://open?vault='+encodeURIComponent(h.slice(0,i))+'&file='+encodeURIComponent(h.slice(i+1));
-location.href=u;document.getElementById('m').innerHTML='<a href="'+u+'">Obsidian에서 열기</a>';}
+// #볼트/경로 → obsidian://open?vault=..&file=..   |   #?<쿼리> → obsidian://open?<쿼리> (시험용 그대로 전달)
+var raw=location.hash.slice(1),u;
+if(raw.charAt(0)=='?'){u='obsidian://open'+raw;}
+else{var h=decodeURIComponent(raw),i=h.indexOf('/');
+ if(i>0)u='obsidian://open?vault='+encodeURIComponent(h.slice(0,i))+'&file='+encodeURIComponent(h.slice(i+1));}
+if(u){document.getElementById('d').textContent=u;location.href=u;
+ var a=document.createElement('a');a.href=u;a.textContent='Obsidian에서 열기';var m=document.getElementById('m');m.textContent='';m.appendChild(a);}
 </script>
